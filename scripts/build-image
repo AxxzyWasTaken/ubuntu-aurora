@@ -123,9 +123,13 @@ mount -o subvol=root,compress=zstd:1 "${loop}p3" "$mountroot"
 # The Ubuntu base, every pocket, verified with Ubuntu's archive keys.
 sources=()
 for pocket in $pockets; do sources+=("deb $mirror $pocket $components"); done
+bootstrap=ca-certificates,curl,gpg,locales,sudo,systemd-sysv,systemd-resolved
+# Install the APT hook before the index refresh so the first terminal can
+# suggest packages even after the build removes /var/lib/apt/lists.
+if [[ $desktop == gnome ]]; then bootstrap+=,command-not-found; fi
 mmdebstrap --mode=root --variant=important --architectures=arm64 --components="${components// /,}" \
   --keyring="$keyring" --aptopt='Acquire::Retries "5"' \
-  --include=ca-certificates,curl,gpg,locales,sudo,systemd-sysv,systemd-resolved \
+  --include="$bootstrap" \
   "$suite" "$mountroot" "${sources[@]}"
 
 mkdir -p "$mountroot"/{dev,proc,sys,run,boot}
@@ -182,7 +186,8 @@ case $desktop in
       aurora-gnome-topbar
       plymouth plymouth-theme-aurora gamemode aurora-gamemode
       ptyxis gnome-terminal- os-prober- cloud-init- kdump-tools-
-      ubuntu-insights- ubuntu-report- whoopsie-);;
+      ubuntu-insights- ubuntu-report- whoopsie-
+      nano bash-completion rsync);;
 esac
 # Image builds only install pinned packages and never need localized package
 # descriptions; skipping Translation-* indices matches mmdebstrap and avoids
