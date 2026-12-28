@@ -1,11 +1,11 @@
 {
   "source": "aurora-steam-native",
-  "version": "1:0+git202612220152.7bec4f582d9-1",
+  "version": "1:0+git202612281621.4cdbcf763c3-1",
   "kind": "upstream",
   "upstream": {
     "pin": "aurora-steam-native"
   },
-  "changes": "Prepare Aurora Proton on the first start and use it for Windows games unless another tool is chosen in Steam (7bec4f582d9).\nShip Remote Play decoding on Apple AVD and Vulkan shader pre-caching for Borealis.\nAdd aurora-fex-vk and aurora-core-pin.\nLink the x86 Steam SDK directories before each start, for native x86 games.\nStart host programs such as xdg-open without the client's libraries.\nGive Steam the caller's umask and cut its console log to 8 MiB at each start.",
+  "changes": "Bump aurora-steam-native to 4cdbcf763c35 (aurora-fex-vk, aurora-core-pinner, aurora-cpu-topology #98, Wayland default, GE-Proton11-9 Wine lock patches #97).",
   "alarm": [
     "aurora-steam-native",
     "steam"
