@@ -12,7 +12,7 @@ packages. Debian versions are testing's at snapshot 20261120T000000Z.
 | aurora-flatpak-gl | aurora-flatpak-gl → same | upstream (mesa-aurora pin, network) | 26.3.0~devel.202612070125.73256d5c5e0-3 | native Flatpak extension build pending |
 | libva-v4l2-request-avd | libva-v4l2-request → same | upstream (libva-v4l2-request-avd pin) | 1.3+r11.gbdb86cb-1 | built (cross) |
 | avd-fw | avd-fw → same (Architecture: all) | upstream (avd-fw pin) | 0.1.aurora4-1 | built (cross); all eight images match the clang 22 hash manifest |
-| fex-emu, fex-emu-steam | fex-emu → fex-emu, fex-emu-config, fex-emu-steam | upstream (`{"git": "fex-emu", "submodules": true}`) | 2610+git202612240314.aa9bc3c5009-1 | built (cross: fex-emu and fex-emu-steam; fex-emu-config is native-only) |
+| fex-emu, fex-emu-steam | fex-emu → fex-emu, fex-emu-config, fex-emu-steam | upstream (`{"git": "fex-emu", "submodules": true}`) | 2610+git202612240314.aa9bc3c5009-2 | patch series checked, arm64 rebuild pending |
 | aurora-steam-native, steam | aurora-steam-native → aurora-steam-native, steam (Architecture: all) | upstream (aurora-steam-native pin) | 1:0+git202610301134.c06f610e360-1 | built (cross); its three tests pass on the build host |
 | aurora-proton | aurora-proton → aurora-proton (arm64) | native (network, native-only) | 11.9+aurora7 | built (native arm64 CI) |
 
@@ -292,6 +292,12 @@ Makefiles` against the recipe's `-GNinja`; now `--buildsystem=cmake+ninja`),
 the second at its first compile (Debian's fmt 11.1, now the bundled fmt);
 the third built (2.5 minutes with 6 jobs). fex-emu has no -dbgsym package:
 FEX links its tools with `--gc-sections --strip-all` (its LinkerGC macro).
+
+The second revision backports [FEX #317](https://github.com/aurora-silicon/fex/pull/317)
+on the same source pin as Proton. In an arm64 VM the first revision's
+Steam tool kept a 32-bit program alive after it printed and called
+`SYS_exit`. Test with the tool's default disk cache and check that the
+parent gets the exit status. A return from `main` uses a different path.
 
 The submodule checkout is 1.4 GB (vixl alone is 412 MB, the three x86
 test-binary repositories about 800 MB), giving a 218 MB orig tarball; the
