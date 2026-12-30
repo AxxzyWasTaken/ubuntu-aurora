@@ -59,6 +59,7 @@ Details and deviations: [parity/boot.md](parity/boot.md).
 | mutter-aurora | mutter | rebuild (Ubuntu) | 50.1-0ubuntu2.5+aurora3 | built |
 | gnome-settings-daemon-aurora | gnome-settings-daemon | rebuild (Ubuntu) | 50.0-1ubuntu1+aurora1 | built |
 | gnome-control-center-aurora | gnome-control-center | rebuild (Ubuntu) | 1:50.3-0ubuntu0.2+aurora1 | built |
+| gnome-control-center-aurora (trackpad helper) | aurora-trackpad-click | upstream | 0.1+git20261221.2470925-1 | recipe (installed by `ubuntu-gnome` and KDE profiles) |
 | iio-sensor-proxy-aurora | iio-sensor-proxy | rebuild (Ubuntu) | 3.8-1+aurora1 | built |
 | plymouth | plymouth | rebuild (Ubuntu) | 24.004.60+git20250831.4a3c171d-0ubuntu8+aurora1 | built |
 | plymouth-theme-aurora | plymouth-theme-aurora | native | 2 | built |
