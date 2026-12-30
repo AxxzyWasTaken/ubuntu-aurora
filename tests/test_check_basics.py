@@ -157,6 +157,10 @@ class CheckBasicsTests(unittest.TestCase):
                 link(e / 'systemd/system' / target / unit, f'/usr/lib/systemd/system/{unit}')
         if profile == 'gnome':
             write(u / 'bin/gnome-terminal', mode=0o755)
+            for command in ('bin/nano', 'bin/rsync', 'lib/command-not-found'):
+                write(u / command, mode=0o755)
+            write(u / 'share/bash-completion/bash_completion', '# completion')
+            write(root / 'var/lib/command-not-found/commands.db', b'data')
             write(u / 'share/applications/org.gnome.Terminal.desktop')
             write(u / 'bin/gnome-control-center', mode=0o755)
             write(u / 'share/backgrounds/gnome/adwaita-l.jxl')
@@ -356,6 +360,21 @@ class CheckBasicsTests(unittest.TestCase):
     def test_missing_terminal_fails(self):
         self.assert_fails('kde', lambda root: (root / 'usr/bin/konsole').unlink(), 'terminal: FAIL')
 
+    def test_gnome_requires_shell_tools(self):
+        for path in ('usr/bin/nano', 'usr/bin/rsync', 'usr/lib/command-not-found',
+                     'usr/share/bash-completion/bash_completion', 'var/lib/command-not-found/commands.db'):
+            with self.subTest(path=path):
+                self.fresh()
+                self.assert_fails('gnome', lambda root: (root / path).unlink(), '/' + path)
+
+    def test_gnome_rejects_non_executable_commands(self):
+        self.assert_fails('gnome', lambda root: (root / 'usr/bin/rsync').chmod(0o644),
+                          '/usr/bin/rsync is missing or not executable')
+
+    def test_gnome_rejects_empty_command_database(self):
+        self.assert_fails('gnome', lambda root: write(root / 'var/lib/command-not-found/commands.db'),
+                          '/var/lib/command-not-found/commands.db')
+
     def test_gnome_console_is_a_terminal(self):
         def mutate(root):
             (root / 'usr/bin/gnome-terminal').unlink()
@@ -467,6 +486,9 @@ class CheckBasicsTests(unittest.TestCase):
 
     def test_unit_left_off_for_a_reason_passes(self):
         self.assert_passes('gnome', lambda root: self.service(root, 'rsyslog.service', False))
+
+    def test_rsync_client_does_not_need_a_daemon(self):
+        self.assert_passes('gnome', lambda root: self.service(root, 'rsync.service', False))
 
     def test_wildcard_preset_fails(self):
         self.assert_fails('minimal', lambda root: write(
