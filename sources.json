@@ -584,5 +584,13 @@
       }
     },
     "redistribute_source": false
+  },
+  "nautilus-dropbox": {
+    "repository": "https://github.com/dropbox/nautilus-dropbox",
+    "commit": "1330699601934a19a1aa26970adef6a9970c92f5",
+    "version": "2026.09.28",
+    "source_url": "https://codeload.github.com/dropbox/nautilus-dropbox/tar.gz/1330699601934a19a1aa26970adef6a9970c92f5",
+    "archive_root": "nautilus-dropbox-1330699601934a19a1aa26970adef6a9970c92f5",
+    "sha256": "21bdd6047fd7a53c3187640103dce46449fa3234d11b4a61e08151d4a2a12f83"
   }
 }
