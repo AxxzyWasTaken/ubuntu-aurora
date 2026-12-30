@@ -57,11 +57,11 @@
   },
   "mesa-aurora": {
     "repository": "https://github.com/aurora-silicon/mesa",
-    "commit": "6e98bc6c8765cdc25fcf0a51d140827123203449",
+    "commit": "f14211159e1850bc9461d7ef7b3cd59d213527e8",
     "version": "27.0.0",
-    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/6e98bc6c8765cdc25fcf0a51d140827123203449",
-    "archive_root": "mesa-6e98bc6c8765cdc25fcf0a51d140827123203449",
-    "sha256": "ec9a2bc0710804da536c70943a8fe9f2ae51141d8f02acce2f97473a0aae4601",
+    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/f14211159e1850bc9461d7ef7b3cd59d213527e8",
+    "archive_root": "mesa-f14211159e1850bc9461d7ef7b3cd59d213527e8",
+    "sha256": "1d90aa1e79d17608bc8dbd31d71463d3548967930f7221903c21dcce3dffdeed",
     "extra_sources": {
       "nvk-paste": {
         "source_url": "https://static.crates.io/crates/paste/1.0.14/download",
@@ -219,11 +219,11 @@
   },
   "mesa-aurora-fex-guest": {
     "repository": "https://github.com/aurora-silicon/mesa",
-    "commit": "6e98bc6c8765cdc25fcf0a51d140827123203449",
+    "commit": "f14211159e1850bc9461d7ef7b3cd59d213527e8",
     "version": "27.0.0",
-    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/6e98bc6c8765cdc25fcf0a51d140827123203449",
-    "archive_root": "mesa-6e98bc6c8765cdc25fcf0a51d140827123203449",
-    "sha256": "ec9a2bc0710804da536c70943a8fe9f2ae51141d8f02acce2f97473a0aae4601"
+    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/f14211159e1850bc9461d7ef7b3cd59d213527e8",
+    "archive_root": "mesa-f14211159e1850bc9461d7ef7b3cd59d213527e8",
+    "sha256": "1d90aa1e79d17608bc8dbd31d71463d3548967930f7221903c21dcce3dffdeed"
   },
   "alsa-utils": {
     "repository": "https://github.com/alsa-project/alsa-utils",
@@ -580,5 +580,13 @@
     "redistribute_source": false,
     "vkd3d_commit": "603cf8703d694acced2e42b1b9c9ef204af1eabe",
     "steam_native_commit": "4d4e948f9119ecaa68b72e6b72b6597bbda318fb"
+  },
+  "nautilus-dropbox": {
+    "repository": "https://github.com/dropbox/nautilus-dropbox",
+    "commit": "1330699601934a19a1aa26970adef6a9970c92f5",
+    "version": "2026.09.28",
+    "source_url": "https://codeload.github.com/dropbox/nautilus-dropbox/tar.gz/1330699601934a19a1aa26970adef6a9970c92f5",
+    "archive_root": "nautilus-dropbox-1330699601934a19a1aa26970adef6a9970c92f5",
+    "sha256": "21bdd6047fd7a53c3187640103dce46449fa3234d11b4a61e08151d4a2a12f83"
   }
 }
