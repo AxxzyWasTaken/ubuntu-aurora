@@ -56,7 +56,7 @@ Details and deviations: [parity/boot.md](parity/boot.md).
 
 | alarm-aurora | Ubuntu recipe | Kind | Version | Status |
 | --- | --- | --- | --- | --- |
-| mutter-aurora | mutter | rebuild (Ubuntu) | 50.1-0ubuntu2.5+aurora3 | built |
+| mutter-aurora | mutter | rebuild (Ubuntu) | 50.1-0ubuntu2.5+aurora4 | built |
 | gnome-settings-daemon-aurora | gnome-settings-daemon | rebuild (Ubuntu) | 50.0-1ubuntu1+aurora1 | built |
 | gnome-control-center-aurora | gnome-control-center | rebuild (Ubuntu) | 1:50.3-0ubuntu0.2+aurora1 | built |
 | gnome-control-center-aurora (trackpad helper) | aurora-trackpad-click | upstream | 0.1+git20261221.2470925-1 | recipe (installed by `ubuntu-gnome` and KDE profiles) |
